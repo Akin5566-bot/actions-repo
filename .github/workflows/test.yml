@@ -1,0 +1,31 @@
+name: Automated Python Tests
+
+on: [push]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.x'
+
+    - name: Test 1 - Ten Numbers
+      run: |
+        python3 find_lowest_number.py test_data/test1_input.txt out1.txt
+        diff out1.txt test_data/test1_expected.txt
+
+    - name: Test 2 - One Number
+      run: |
+        python3 find_lowest_number.py test_data/test2_input.txt out2.txt
+        diff out2.txt test_data/test2_expected.txt
+
+    - name: Test 3 - Blank File
+      run: |
+        python3 find_lowest_number.py test_data/test3_input.txt out3.txt
+        diff out3.txt test_data/test3_expected.txt
